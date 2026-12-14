@@ -1,0 +1,9 @@
+from typing import Protocol
+
+
+class StorageProvider(Protocol):
+    async def save(self, key: str, content: bytes, content_type: str) -> str: ...
+
+    async def read(self, key: str) -> bytes: ...
+
+    async def delete(self, key: str) -> None: ...
