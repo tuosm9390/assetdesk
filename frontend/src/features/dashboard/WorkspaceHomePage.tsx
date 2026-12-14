@@ -147,19 +147,18 @@ export function WorkspaceHomePage() {
         </div>
       )}
 
-      {/* Phase 0 Status Banner */}
+      {/* Phase 1 Status Banner */}
       <div className="rounded-xl border border-slate-200 bg-white p-5">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-semibold text-slate-900">Phase 0 기반 세팅 완료</h3>
+          <h3 className="text-sm font-semibold text-slate-900">Phase 1 자산 관리(ITAM) 코어 활성화</h3>
           <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
-            Ready for Phase 1
+            Ready for Phase 2
           </span>
         </div>
         <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-          PostgreSQL 전체 도메인 스키마(16개 테이블), Alembic 초기 마이그레이션, JWT Access/Refresh
-          인증, 역할별 RBAC 스코핑, 3역할 원클릭 데모 로그인 및 시드 초기화가 활성화되어 있습니다.
-          좌측 하단의 <strong>데모 역할 빠른 전환</strong> 버튼으로 임직원·IT담당자·관리자 간 권한
-          차이를 바로 확인할 수 있습니다.
+          하드웨어 생애주기 관리(입고·지급·회수·수리·폐기, Row Lock 동시성 제어, QR 라벨, CSV 대장)와
+          SaaS 라이선스 시트 풀 관리(점유율·갱신 임박·시트 할당/회수)를 바로 테스트할 수 있습니다.
+          좌측 하단의 <strong>데모 역할 빠른 전환</strong>으로 임직원·IT담당자·관리자별 화면 차이를 확인해 보세요.
         </p>
       </div>
     </div>

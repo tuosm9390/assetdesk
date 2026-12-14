@@ -101,3 +101,30 @@ export async function apiFetch<T>(path: string, options: RequestOptions = {}): P
 
   return (await response.json()) as T;
 }
+
+export async function apiDownload(path: string, fallbackFilename: string): Promise<void> {
+  const headers = new Headers();
+  if (accessToken) {
+    headers.set('Authorization', `Bearer ${accessToken}`);
+  }
+  let response = await fetch(path, { headers, credentials: 'include' });
+  if (response.status === 401) {
+    const refreshed = await refreshSession();
+    if (refreshed) {
+      headers.set('Authorization', `Bearer ${refreshed.access_token}`);
+      response = await fetch(path, { headers, credentials: 'include' });
+    }
+  }
+  if (!response.ok) {
+    throw new ApiError(`파일 다운로드에 실패했습니다. (${response.status})`, response.status);
+  }
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fallbackFilename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}

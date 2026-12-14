@@ -1,10 +1,13 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from '@/components/AppShell';
 import { PhasePlaceholderPage } from '@/components/PhasePlaceholderPage';
+import { AssetDetailPage } from '@/features/assets/AssetDetailPage';
+import { AssetsPage } from '@/features/assets/AssetsPage';
 import { useAuth } from '@/features/auth/AuthContext';
 import { LoginPage } from '@/features/auth/LoginPage';
 import type { UserRole } from '@/features/auth/types';
 import { WorkspaceHomePage } from '@/features/dashboard/WorkspaceHomePage';
+import { LicensesPage } from '@/features/licenses/LicensesPage';
 
 function RoleGuard({ roles, children }: { roles: UserRole[]; children: React.ReactNode }) {
   const { user } = useAuth();
@@ -39,25 +42,13 @@ export function App() {
             />
           }
         />
-        <Route
-          path="/assets"
-          element={
-            <PhasePlaceholderPage
-              phase="Phase 1"
-              title="하드웨어 자산 관리"
-              description="하드웨어 CRUD, 다중 필터 검색, Row Lock 기반 지급·회수 트랜잭션, QR 자산 라벨 및 CSV 대장 내보내기가 구현될 영역입니다."
-            />
-          }
-        />
+        <Route path="/assets" element={<AssetsPage />} />
+        <Route path="/assets/:id" element={<AssetDetailPage />} />
         <Route
           path="/licenses"
           element={
             <RoleGuard roles={['AGENT', 'ADMIN']}>
-              <PhasePlaceholderPage
-                phase="Phase 1"
-                title="SaaS 라이선스 관리"
-                description="시트 풀 기반 라이선스 할당/회수, 초과 발급 방지 잠금, 갱신일 임박 경고가 구현될 영역입니다."
-              />
+              <LicensesPage />
             </RoleGuard>
           }
         />

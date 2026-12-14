@@ -22,6 +22,13 @@ docker compose up --build
 - **IT 담당자**: `agent@assetdesk.demo` (이지현 · IT운영팀)
 - **관리자**: `admin@assetdesk.demo` (박서준 · IT운영팀)
 
+## 구현 현황
+- **Phase 0**: 모노레포(Docker Compose), PostgreSQL 16 전체 스키마(Alembic), JWT Access/Refresh 회전, RBAC, 3역할 데모 로그인 & 초기화
+- **Phase 1 (ITAM)**:
+  - 하드웨어 자산 생애주기(입고·지급·회수·수리·분실·폐기), `SELECT ... FOR UPDATE` + Partial Unique Index 동시성 제어
+  - SaaS 라이선스 시트 풀 관리(점유율·월간 추정 비용·30일 이내 갱신 임박·시트 초과 발급 차단)
+  - 자산/라이선스 회수 시 퇴사 오프보딩 체크리스트 자동 완료 연동, 인쇄용 QR 자산 스티커 라벨, UTF-8 BOM CSV 내보내기
+
 ## 로컬 테스트 및 빌드
 ```bash
 # Backend
