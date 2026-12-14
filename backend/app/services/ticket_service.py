@@ -38,6 +38,7 @@ from app.schemas.ticket import (
     TicketStatusChangeRequest,
 )
 from app.services.audit_service import record_audit_log
+from app.services.notification_service import create_and_push_notification, send_slack_webhook
 from app.services.sla_engine import (
     add_sla_minutes,
     calculate_elapsed_sla_minutes,
@@ -425,7 +426,7 @@ async def create_ticket(db: AsyncSession, payload: TicketCreate, actor: User) ->
 
     await _auto_generate_checklists(db, ticket)
 
-    # Notify IT staff on urgent (P1) tickets
+    # Notify IT staff on urgent (P1) tickets (DB + SSE + optional Slack)
     if payload.priority == TicketPriority.P1:
         staff_users = (
             (
@@ -438,15 +439,19 @@ async def create_ticket(db: AsyncSession, payload: TicketCreate, actor: User) ->
         )
         for staff in staff_users:
             if staff.id != actor.id:
-                db.add(
-                    Notification(
-                        user_id=staff.id,
-                        type=NotificationType.SLA_WARNING.value,
-                        title="긴급(P1) 티켓이 접수되었습니다",
-                        message=f"{ticket.ticket_number}: {ticket.title}",
-                        link_url=f"/tickets/{ticket.id}",
-                    )
+                await create_and_push_notification(
+                    db,
+                    user_id=staff.id,
+                    notif_type=NotificationType.SLA_WARNING.value,
+                    title="긴급(P1) 티켓이 접수되었습니다",
+                    message=f"{ticket.ticket_number}: {ticket.title}",
+                    link_url=f"/tickets/{ticket.id}",
                 )
+        await send_slack_webhook(
+            f"긴급(P1) 티켓 접수 — {ticket.ticket_number}",
+            f"*{ticket.title}*\n요청자: {actor.name}",
+            link_path=f"/tickets/{ticket.id}",
+        )
 
     await record_audit_log(
         db,

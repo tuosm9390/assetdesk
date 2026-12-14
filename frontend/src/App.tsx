@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from '@/components/AppShell';
-import { PhasePlaceholderPage } from '@/components/PhasePlaceholderPage';
+import { AuditLogsPage } from '@/features/admin/AuditLogsPage';
 import { SlaAdminPage } from '@/features/admin/SlaAdminPage';
 import { AssetDetailPage } from '@/features/assets/AssetDetailPage';
 import { AssetsPage } from '@/features/assets/AssetsPage';
@@ -8,6 +8,7 @@ import { useAuth } from '@/features/auth/AuthContext';
 import { LoginPage } from '@/features/auth/LoginPage';
 import type { UserRole } from '@/features/auth/types';
 import { WorkspaceHomePage } from '@/features/dashboard/WorkspaceHomePage';
+import { KbPage } from '@/features/kb/KbPage';
 import { LicensesPage } from '@/features/licenses/LicensesPage';
 import { TicketDetailPage } from '@/features/tickets/TicketDetailPage';
 import { TicketsPage } from '@/features/tickets/TicketsPage';
@@ -47,16 +48,7 @@ export function App() {
             </RoleGuard>
           }
         />
-        <Route
-          path="/kb"
-          element={
-            <PhasePlaceholderPage
-              phase="Phase 4"
-              title="지식베이스 (FAQ)"
-              description="사내 IT 문제 해결 가이드 검색 및 티켓 작성 시 관련 문서 실시간 추천이 구현될 영역입니다."
-            />
-          }
-        />
+        <Route path="/kb" element={<KbPage />} />
         <Route
           path="/admin/sla"
           element={
@@ -69,11 +61,7 @@ export function App() {
           path="/admin/audit-logs"
           element={
             <RoleGuard roles={['ADMIN']}>
-              <PhasePlaceholderPage
-                phase="Phase 4"
-                title="감사 로그 (Audit Log)"
-                description="자산 배정·회수, 라이선스 할당, 티켓 상태 변경 전/후 JSON 스냅샷을 추적하는 관리자 화면입니다."
-              />
+              <AuditLogsPage />
             </RoleGuard>
           }
         />

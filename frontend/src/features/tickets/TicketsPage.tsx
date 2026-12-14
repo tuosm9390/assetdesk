@@ -1,6 +1,7 @@
 import { useState, type DragEvent, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
+  BookOpen,
   CheckSquare,
   Clock,
   Kanban,
@@ -15,6 +16,7 @@ import { Link } from 'react-router-dom';
 import type { HardwareAsset } from '@/features/assets/types';
 import { useAuth } from '@/features/auth/AuthContext';
 import type { UserSummary } from '@/features/auth/types';
+import type { KbSuggestItem } from '@/features/kb/types';
 import {
   formatMinutes,
   SLA_STATUS_META,
@@ -467,6 +469,14 @@ function CreateTicketModal({
     enabled: isStaff,
   });
 
+  const trimmedTitle = title.trim();
+  const kbSuggestQuery = useQuery({
+    queryKey: ['kb-suggest', trimmedTitle],
+    queryFn: () =>
+      apiFetch<KbSuggestItem[]>(`/api/v1/kb/suggest?q=${encodeURIComponent(trimmedTitle)}&limit=3`),
+    enabled: trimmedTitle.length >= 2,
+  });
+
   const mutation = useMutation({
     mutationFn: () =>
       apiFetch('/api/v1/tickets', {
@@ -571,6 +581,30 @@ function CreateTicketModal({
               placeholder="예: MacBook Pro 외장 모니터 화면 출력 끊김"
               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
+            {kbSuggestQuery.data && kbSuggestQuery.data.length > 0 && (
+              <div className="mt-2 rounded-lg border border-emerald-200 bg-emerald-50/70 p-3 space-y-2">
+                <p className="text-[11px] font-bold text-emerald-900 flex items-center gap-1.5">
+                  <BookOpen className="h-3.5 w-3.5 text-emerald-700" />
+                  티켓 등록 전 해결해 보세요! 관련 지식베이스 추천
+                </p>
+                <ul className="space-y-1.5">
+                  {kbSuggestQuery.data.map((item) => (
+                    <li key={item.id} className="text-xs">
+                      <Link
+                        to="/kb"
+                        onClick={onClose}
+                        className="font-semibold text-emerald-800 hover:underline"
+                      >
+                        • {item.title}
+                      </Link>
+                      <p className="text-[11px] text-emerald-700/80 line-clamp-1 pl-2.5">
+                        {item.snippet}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
 
           {!isHrFlow ? (

@@ -10,6 +10,7 @@ import {
   SlidersHorizontal,
   Ticket,
 } from 'lucide-react';
+import { NotificationBell } from '@/components/NotificationBell';
 import { useAuth } from '@/features/auth/AuthContext';
 import type { UserRole } from '@/features/auth/types';
 
@@ -127,9 +128,17 @@ export function AppShell() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0 p-6 lg:p-8">
-        <Outlet />
-      </main>
+      <div className="flex-1 min-w-0 flex flex-col">
+        <header className="h-14 border-b border-slate-200 bg-white px-6 flex items-center justify-between">
+          <p className="text-xs font-medium text-slate-500">
+            사내 IT 헬프데스크 &amp; 자산 통합 운영 플랫폼
+          </p>
+          <NotificationBell />
+        </header>
+        <main className="flex-1 p-6 lg:p-8">
+          <Outlet />
+        </main>
+      </div>
     </div>
   );
 }
