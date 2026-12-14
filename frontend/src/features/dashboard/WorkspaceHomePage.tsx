@@ -147,18 +147,20 @@ export function WorkspaceHomePage() {
         </div>
       )}
 
-      {/* Phase 1 Status Banner */}
+      {/* Phase 2 & 3 Status Banner */}
       <div className="rounded-xl border border-slate-200 bg-white p-5">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-semibold text-slate-900">Phase 1 자산 관리(ITAM) 코어 활성화</h3>
+          <h3 className="text-sm font-semibold text-slate-900">
+            Phase 2 · 3 헬프데스크(ITSM) · SLA 엔진 · 온보딩 자동화 활성화
+          </h3>
           <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
-            Ready for Phase 2
+            Ready for Phase 4
           </span>
         </div>
         <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-          하드웨어 생애주기 관리(입고·지급·회수·수리·폐기, Row Lock 동시성 제어, QR 라벨, CSV 대장)와
-          SaaS 라이선스 시트 풀 관리(점유율·갱신 임박·시트 할당/회수)를 바로 테스트할 수 있습니다.
-          좌측 하단의 <strong>데모 역할 빠른 전환</strong>으로 임직원·IT담당자·관리자별 화면 차이를 확인해 보세요.
+          리스트/칸반 티켓 보드, 내 장비 자동 연동, 담당자 전용 내부 메모 격리, KST 영업시간 기준
+          SLA 일시정지/자동재개, 퇴사 시 보유 장비·라이선스 자동 체크리스트 생성 및 관리자 SLA·공휴일
+          설정이 모두 동작합니다.
         </p>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from '@/components/AppShell';
 import { PhasePlaceholderPage } from '@/components/PhasePlaceholderPage';
+import { SlaAdminPage } from '@/features/admin/SlaAdminPage';
 import { AssetDetailPage } from '@/features/assets/AssetDetailPage';
 import { AssetsPage } from '@/features/assets/AssetsPage';
 import { useAuth } from '@/features/auth/AuthContext';
@@ -8,6 +9,8 @@ import { LoginPage } from '@/features/auth/LoginPage';
 import type { UserRole } from '@/features/auth/types';
 import { WorkspaceHomePage } from '@/features/dashboard/WorkspaceHomePage';
 import { LicensesPage } from '@/features/licenses/LicensesPage';
+import { TicketDetailPage } from '@/features/tickets/TicketDetailPage';
+import { TicketsPage } from '@/features/tickets/TicketsPage';
 
 function RoleGuard({ roles, children }: { roles: UserRole[]; children: React.ReactNode }) {
   const { user } = useAuth();
@@ -32,16 +35,8 @@ export function App() {
       <Route path="/login" element={user ? <Navigate to="/" replace /> : <LoginPage />} />
       <Route element={user ? <AppShell /> : <Navigate to="/login" replace />}>
         <Route path="/" element={<WorkspaceHomePage />} />
-        <Route
-          path="/tickets"
-          element={
-            <PhasePlaceholderPage
-              phase="Phase 2 ~ 3"
-              title="IT 헬프데스크 티켓"
-              description="티켓-자산 연동, 리스트/칸반 뷰, 공개 댓글·내부 메모 분리, 영업시간 기준 SLA 및 입·퇴사 체크리스트 자동화가 구현될 영역입니다."
-            />
-          }
-        />
+        <Route path="/tickets" element={<TicketsPage />} />
+        <Route path="/tickets/:id" element={<TicketDetailPage />} />
         <Route path="/assets" element={<AssetsPage />} />
         <Route path="/assets/:id" element={<AssetDetailPage />} />
         <Route
@@ -66,11 +61,7 @@ export function App() {
           path="/admin/sla"
           element={
             <RoleGuard roles={['ADMIN']}>
-              <PhasePlaceholderPage
-                phase="Phase 3"
-                title="SLA 정책 및 공휴일 관리"
-                description="우선순위(P1~P4)별 최초 응답·해결 목표 시간과 영업시간 제외 공휴일을 설정하는 관리자 화면입니다."
-              />
+              <SlaAdminPage />
             </RoleGuard>
           }
         />

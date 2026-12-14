@@ -285,19 +285,21 @@ export function AssetDetailPage() {
             ) : (
               <ul className="mt-3 space-y-2.5">
                 {asset.linked_tickets.map((tkt) => (
-                  <li
-                    key={tkt.id}
-                    className="rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono font-semibold text-indigo-600">
-                        {tkt.ticket_number}
-                      </span>
-                      <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700">
-                        {tkt.priority} · {tkt.status}
-                      </span>
-                    </div>
-                    <p className="mt-1 font-medium text-slate-800">{tkt.title}</p>
+                  <li key={tkt.id}>
+                    <Link
+                      to={`/tickets/${tkt.id}`}
+                      className="block rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs hover:border-indigo-300 transition"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono font-semibold text-indigo-600">
+                          {tkt.ticket_number}
+                        </span>
+                        <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700">
+                          {tkt.priority} · {tkt.status}
+                        </span>
+                      </div>
+                      <p className="mt-1 font-medium text-slate-800">{tkt.title}</p>
+                    </Link>
                   </li>
                 ))}
               </ul>
