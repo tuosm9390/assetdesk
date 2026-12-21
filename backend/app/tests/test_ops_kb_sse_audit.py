@@ -60,6 +60,39 @@ async def test_kb_crud_suggestion_and_helpful_counter(client: AsyncClient) -> No
     ).status_code == 204
 
 
+async def test_seeded_nine_kb_articles_eval_queries_and_refusal_guard(client: AsyncClient) -> None:
+    emp_headers = await _auth_headers(client, "EMPLOYEE")
+
+    articles_res = await client.get("/api/v1/kb/articles", headers=emp_headers)
+    assert articles_res.status_code == 200
+    articles = articles_res.json()
+    assert len(articles) == 9
+
+    # Guard: refusal-test topics must not appear in any seeded KB document
+    combined_corpus = "\n".join(f"{a['title']}\n{a['tags']}\n{a['content']}" for a in articles)
+    for forbidden_topic in ("연차", "대기자 순번", "서버 IP", "액정"):
+        assert forbidden_topic not in combined_corpus
+
+    # Each of the 6 new evaluation topics should match its expected KB document
+    eval_cases = [
+        ("계정 잠금 해제 비밀번호", "사내 계정 비밀번호 초기화 및 잠금 해제"),
+        ("Wi-Fi 인증서 만료 갱신", "사내 Wi-Fi 접속 및 인증서 갱신"),
+        ("신규 입사자 장비 온보딩", "신규 입사자 장비 지급 및 계정 발급 절차"),
+        ("퇴사 오프보딩 노트북 반납", "퇴사자 장비 반납 및 계정 회수 절차 (오프보딩)"),
+        ("회의실 화면 프린터 점검", "프린터 및 회의실 장비 문제 점검"),
+        ("공유 드라이브 Slack 권한", "Slack 및 Google Workspace 계정 문제 해결"),
+    ]
+    for query, expected_title in eval_cases:
+        res = await client.get(
+            "/api/v1/kb/suggest", params={"q": query, "limit": 3}, headers=emp_headers
+        )
+        assert res.status_code == 200
+        titles = [item["title"] for item in res.json()]
+        assert expected_title in titles, (
+            f"Expected {expected_title!r} in {titles!r} for query {query!r}"
+        )
+
+
 async def test_dashboard_summary_and_audit_log_rbac(client: AsyncClient) -> None:
     emp_headers = await _auth_headers(client, "EMPLOYEE")
     agent_headers = await _auth_headers(client, "AGENT")
