@@ -37,6 +37,12 @@ class Settings(BaseSettings):
 
     slack_webhook_url: str = ""
 
+    gemini_api_key: str = ""
+    gemini_embedding_model: str = "gemini-embedding-001"
+    gemini_embedding_dim: int = 768
+    gemini_chat_model: str = "gemini-2.5-flash"
+    ai_daily_query_limit: int = 100
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]

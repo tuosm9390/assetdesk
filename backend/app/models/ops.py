@@ -2,10 +2,26 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Any
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, String, Text, func
+from pgvector.sqlalchemy import Vector
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, BigIntType, JSONVariant, TimestampMixin, utcnow
+
+# gemini-embedding-001 / gemini-embedding-2 MRL 권장 768차원 (pgvector HNSW vector 타입 2000차원 상한 준수)
+EMBEDDING_DIMENSION = 768
+EmbeddingVector = JSON().with_variant(Vector(EMBEDDING_DIMENSION), "postgresql")
 
 
 class NotificationType(StrEnum):
@@ -33,6 +49,31 @@ class KbArticle(TimestampMixin, Base):
     is_published: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
 
     author = relationship("User", foreign_keys=[author_id])
+    chunks: Mapped[list["KbChunk"]] = relationship(
+        back_populates="article",
+        cascade="all, delete-orphan",
+        order_by="KbChunk.chunk_index",
+    )
+
+
+class KbChunk(Base):
+    __tablename__ = "kb_chunks"
+    __table_args__ = (
+        UniqueConstraint("kb_article_id", "chunk_index", name="uq_kb_chunks_article_chunk_index"),
+    )
+
+    id: Mapped[int] = mapped_column(BigIntType, primary_key=True, autoincrement=True)
+    kb_article_id: Mapped[int] = mapped_column(
+        BigIntType, ForeignKey("kb_articles.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    chunk_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    embedding: Mapped[list[float] | None] = mapped_column(EmbeddingVector, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, server_default=func.now(), nullable=False
+    )
+
+    article: Mapped[KbArticle] = relationship(back_populates="chunks")
 
 
 class Notification(Base):

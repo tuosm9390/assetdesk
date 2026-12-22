@@ -93,3 +93,4 @@ async def test_rbac_guards_and_scoped_overview(client: AsyncClient) -> None:
     )
     assert reset_res.status_code == 200
     assert reset_res.json()["counts"]["hardware_assets"] == 7
+    assert reset_res.json()["counts"]["kb_articles"] == 9

@@ -13,7 +13,14 @@ from app.models.license import (
     LicenseType,
     SoftwareLicense,
 )
-from app.models.ops import AuditLog, KbArticle, Notification, NotificationType
+from app.models.ops import (
+    EMBEDDING_DIMENSION,
+    AuditLog,
+    KbArticle,
+    KbChunk,
+    Notification,
+    NotificationType,
+)
 from app.models.sla import Holiday, SlaPolicy, TicketPriority
 from app.models.ticket import (
     Attachment,
@@ -37,9 +44,11 @@ __all__ = [
     "BillingCycle",
     "ChecklistItemType",
     "Department",
+    "EMBEDDING_DIMENSION",
     "HardwareAsset",
     "Holiday",
     "KbArticle",
+    "KbChunk",
     "LicenseAssignment",
     "LicenseStatus",
     "LicenseType",

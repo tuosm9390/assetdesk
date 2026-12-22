@@ -17,6 +17,7 @@ dependencies = [
     "python-multipart>=0.0.17",
     "httpx>=0.28.0",
     "boto3>=1.35.0",
+    "pgvector>=0.3.6",
 ]
 
 [dependency-groups]
